@@ -1,0 +1,9 @@
+# Custom routing properties for our multi-model setup
+#ai:
+#  qwen:
+#    local:
+#      base-url: http://localhost:11434
+#      model-name: qwen2.5
+#    remote:
+#      base-url: http://<remote-ip-or-domain>:11434
+#      model-name: qwen-480b

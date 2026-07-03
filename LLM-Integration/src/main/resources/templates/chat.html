@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>AI Career Counsellor</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 h-screen flex flex-col justify-between font-sans">
+
+<header class="bg-blue-600 text-white p-4 shadow-md text-center text-xl font-semibold">
+    🎓 AI Career Counsellor
+</header>
+
+<main id="chatBox" class="flex-1 overflow-y-auto p-6 space-y-4 max-w-4xl w-full mx-auto flex flex-col">
+    <div class="bg-white text-gray-800 p-3 rounded-lg shadow-sm max-w-xl self-start border border-gray-200">
+        <span class="font-bold text-xs block text-gray-500">Counsellor</span>
+        <p>Hello! I am your AI career advisor. How can I help you target your professional goals today?</p>
+    </div>
+</main>
+
+<footer class="bg-white p-4 border-t border-gray-200 shadow-lg">
+    <form id="chatForm" class="max-w-4xl mx-auto flex gap-4">
+        <input type="text" id="userInput" required autofocus placeholder="Ask about paths, tools, or upskilling strategies..."
+               class="flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition">
+            Send
+        </button>
+    </form>
+</footer>
+
+<script>
+    const chatForm = document.getElementById('chatForm');
+    const chatBox = document.getElementById('chatBox');
+    const userInput = document.getElementById('userInput');
+
+    // Main event listener to catch submit interactions
+    chatForm.addEventListener('submit', async (e) => {
+        e.preventDefault(); // Blocks the browser from refreshing the page
+
+        const text = userInput.value.trim();
+        if (!text) return;
+
+        // 1. Immediately render User message bubble to the interface
+        appendBubble('You', text, 'self-end bg-blue-100 text-blue-900', 'text-blue-700');
+        userInput.value = ''; // Clean the input field immediately for UX responsiveness
+
+        // 2. Add temporary loading feedback placeholder bubble for the assistant response
+        const loadingBubble = appendBubble('Counsellor', 'Thinking...', 'self-start bg-white text-gray-400 border border-gray-200', 'text-gray-400');
+
+        try {
+            // 3. Initiate async POST request sending JSON data within the request body
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json' // Instructs Spring Boot to parse this payload as JSON
+                },
+                body: JSON.stringify({ message: text }) // Marshals JavaScript object into a JSON text string
+            });
+
+            const aiResponseText = await response.text();
+
+            // 4. Update placeholder bubble with actual string data returned from the LLM
+            loadingBubble.querySelector('.msg-content').innerText = aiResponseText;
+            loadingBubble.className = loadingBubble.className.replace('text-gray-400', 'text-gray-800');
+            loadingBubble.querySelector('.msg-sender').className = 'font-bold text-xs block text-gray-500';
+        } catch (error) {
+            // Graceful fallback display logic in case of unexpected network drops
+            loadingBubble.querySelector('.msg-content').innerText = 'Error connecting to the counseling service.';
+        }
+
+        // 5. Always autoscroll to view standard bottom layout entries
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+
+    // Reusable DOM construction helper utility
+    function appendBubble(sender, message, bubbleClasses, senderClasses) {
+        const wrap = document.createElement('div');
+        wrap.className = `${bubbleClasses} p-3 rounded-lg shadow-sm max-w-xl my-1`;
+        wrap.innerHTML = `<span class="msg-sender ${senderClasses} font-bold text-xs block">${sender}</span>
+                              <p class="msg-content whitespace-pre-wrap">${message}</p>`;
+        chatBox.appendChild(wrap);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        return wrap; // Provides node reference back to update placeholder dynamically
+    }
+</script>
+</body>
+</html>

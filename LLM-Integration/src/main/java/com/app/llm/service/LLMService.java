@@ -6,6 +6,7 @@ import com.app.llm.records.LLMRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.memory.InMemoryChatMemoryRepository;
 import org.springframework.ai.chat.memory.MessageWindowChatMemory;
@@ -32,7 +33,7 @@ public class LLMService {
                                 .chatMemoryRepository(new InMemoryChatMemoryRepository())
                                 .maxMessages(5)
                                 .build()
-                ).build())
+                ).build(), new SimpleLoggerAdvisor())
                 .build();
     }
 

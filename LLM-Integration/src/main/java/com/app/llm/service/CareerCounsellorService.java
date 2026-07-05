@@ -4,6 +4,7 @@ package com.app.llm.service;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.client.advisor.api.Advisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.memory.InMemoryChatMemoryRepository;
@@ -49,14 +50,14 @@ public class CareerCounsellorService {
 
         this.localChatClient = ChatClient.builder(localChatModel)
                 .defaultSystem(chatClientConfig.systemMsg())
-                .defaultAdvisors(chatClientConfig.advisor())
+                .defaultAdvisors(chatClientConfig.advisor(), new SimpleLoggerAdvisor())
                 .build();
 
         // Remote ChatClient — only built if the remote model bean exists
         this.remoteChatClient = (remoteChatModel != null)
                 ? ChatClient.builder(remoteChatModel)
                   .defaultSystem(chatClientConfig.systemMsg())
-                  .defaultAdvisors(chatClientConfig.advisor())
+                  .defaultAdvisors(chatClientConfig.advisor(), new SimpleLoggerAdvisor())
                   .build()
                 : null;
     }

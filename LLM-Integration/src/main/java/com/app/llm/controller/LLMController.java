@@ -1,9 +1,9 @@
 package com.app.llm.controller;
 
+import com.app.llm.records.LLMRequest;
 import com.app.llm.service.LLMService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.servlet.http.HttpSession;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/travel")
@@ -15,8 +15,8 @@ public class LLMController {
         this.llmService = llmService;
     }
 
-    @GetMapping("/guide")
-    public String travelGuide() {
-        return llmService.travelAgent();
+    @PostMapping("/guide")
+    public String travelGuide(@RequestBody LLMRequest.TravelRequest travelRequest, HttpSession session) {
+        return llmService.travelAgent(travelRequest, session);
     }
 }

@@ -1,26 +1,15 @@
 package com.app.llm.config;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-@ConfigurationProperties(prefix = "ollama.remote")
+@ConfigurationProperties(prefix = "ai.llm.remote")
+@Getter
+@Setter
 public class OllamaRemoteProperties {
 
     private String baseUrl;
-    private String model;
-
-    public String getBaseUrl() {
-        return baseUrl;
-    }
-
-    public void setBaseUrl(String baseUrl) {
-        this.baseUrl = baseUrl;
-    }
-
-    public String getModel() {
-        return model;
-    }
-
-    public void setModel(String model) {
-        this.model = model;
-    }
+    private String modelName;
+    private String apiKey;
 }

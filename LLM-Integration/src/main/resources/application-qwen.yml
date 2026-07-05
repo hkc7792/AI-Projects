@@ -1,9 +1,9 @@
-# Custom routing properties for our multi-model setup
-#ai:
-#  qwen:
-#    local:
-#      base-url: http://localhost:11434
-#      model-name: qwen2.5
-#    remote:
-#      base-url: http://<remote-ip-or-domain>:11434
-#      model-name: qwen-480b
+ai:
+  llm:
+    local:
+      base-url: http://localhost:11434
+      model-name: qwen2.5-coder:1.5b
+    remote:
+      base-url: https://ollama.com
+      model-name: qwen3-coder:480b-cloud
+      api-key: ${OLLAMA_API_KEY}

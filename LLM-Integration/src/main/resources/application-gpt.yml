@@ -1,0 +1,9 @@
+ai:
+  llm:
+    local:
+      base-url: http://localhost:11434
+      model-name: <GPT_LOCAL_MODEL_NAME>
+    remote:
+      base-url: <OLLAMA_CLOUD_BASE_URL>
+      model-name: <GPT_REMOTE_MODEL_NAME>
+      api-key: <OLLAMA_CLOUD_API_KEY>

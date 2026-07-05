@@ -1,7 +1,5 @@
 spring:
   profiles:
-    active: local
+    active: qwen   # switch to "gpt" via --spring.profiles.active=gpt, or env var
   application:
-    name: qwen-ollama-bridge
-
-
+    name: LLM-Integration

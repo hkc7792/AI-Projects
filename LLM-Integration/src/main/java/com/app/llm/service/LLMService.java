@@ -39,7 +39,7 @@ public class LLMService {
     public String travelAgent(LLMRequest.TravelRequest travelRequest, HttpSession session) {
         String userQuery = """
                 You are a travel agent. 
-                Provide information about the ${city} and ${country} specified by the user.          
+                Provide information about the {city} and {country} specified by the user.          
                 """;
         PromptTemplate promptTemplate =PromptTemplate.builder().template(userQuery).
                 variables(Map.of("city", travelRequest.city(), "country", travelRequest.country())).build();

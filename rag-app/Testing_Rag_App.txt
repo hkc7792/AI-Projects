@@ -1,0 +1,109 @@
+Test Rag-App
+======================
+1. Prerequisites — start Ollama and pull models
+ollama serve
+ollama pull qwen2.5-coder:1.5b
+ollama pull nomic-embed-text
+ollama list
+
+2. Run the app
+cd rag-app
+./mvnw spring-boot:run
+
+Watch the startup logs for:
+No existing vector store found at ./data/vector-store.json - starting with an empty knowledge base
+(This is expected on the very first run.)
+
+3. Prepare a test document
+Create a simple text file — no need for a real PDF to test the flow:
+
+bash shell :
+
+cat > it-policy.txt << 'EOF'
+IT Helpdesk Policy
+
+Laptop Requests: Employees can request a new laptop by submitting a ticket
+through the IT Portal under "Hardware Requests". Standard turnaround time
+is 5 business days. Executives get priority (2 business days).
+
+VPN Access: VPN access is granted automatically to all full-time employees
+within 24 hours of onboarding. Contractors must have their manager submit
+a VPN Access Request form.
+
+Password Resets: Employees can reset their own password via the Self-Service
+Portal. If locked out, contact the helpdesk directly at ext. 4400.
+EOF
+
+4. Test POST /api/documents/upload
+
+Expected response:
+{
+    "filename": "it-policy.txt",
+    "chunksIngested": 1
+}
+(Chunk count will vary depending on document size — a short file like this will likely be 1 chunk.)
+
+Check the logs — you should see:
+Ingested 'it-policy.txt' into 1 chunk(s)
+
+5. Test POST /api/ask
+curl -X POST http://localhost:8080/api/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question": "How do I request a new laptop?"}'
+
+Expected response (wording will vary, but should reference your document):
+
+{
+    "answer": "You can request a new laptop by submitting a ticket through the IT Portal under 'Hardware Requests'. Standard turnaround is 5 business days, though executives get 2-day priority."
+}
+
+Try a few more to confirm it's actually grounded in your document (not hallucinating):
+
+curl -X POST http://localhost:8080/api/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question": "How long does VPN access take for a new employee?"}'
+
+curl -X POST http://localhost:8080/api/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What is the company vacation policy?"}'
+
+6. Test persistence across restarts
+# Stop the app gracefully (Ctrl+C or SIGTERM — NOT kill -9)
+
+Check that a file was created:
+cat data/vector-store.json | head -c 200
+
+Restart the app:
+./mvnw spring-boot:run
+
+You should now see in the logs:
+Loading existing vector store from ./data/vector-store.json
+
+Then ask the same laptop question again without re-uploading — it should still answer correctly, confirming the vector store survived the restart.
+
+
+Note :
+
+Error: 
+threw exception [Request processing failed: org.springframework.ai.retry.TransientAiException: HTTP 500 - {"error":"memory layout cannot be allocated"}] with root cause
+
+solution :
+# Stop ollama serve if running (Ctrl+C in its terminal)
+
+# Set env vars for this session
+set OLLAMA_MAX_LOADED_MODELS=1
+set OLLAMA_NUM_GPU=0
+
+# Restart
+ollama serve
+
+
+========================
+http://localhost:8080/api/documents/upload
+
+uploaded file  - 
+Response 
+{
+    "filename": "RAG_Company_IT_Policy.pdf",
+    "chunksIngested": 2
+}

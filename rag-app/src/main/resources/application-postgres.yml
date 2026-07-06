@@ -1,0 +1,37 @@
+# ============================================================================
+# NOT ACTIVE BY DEFAULT.
+#
+# This profile is prepped for when you move from the in-memory SimpleVectorStore
+# to Postgres + pgvector. To switch:
+#   1. Uncomment the pgvector + postgresql dependencies in pom.xml
+#   2. Delete VectorStoreConfig.java and VectorStorePersistenceListener.java
+#      (Spring AI auto-configures a PgVectorStore bean instead, using the
+#      properties below + the datasource — no manual @Bean needed)
+#   3. docker compose up -d postgres
+#   4. Run the app with: --spring.profiles.active=postgres
+# ============================================================================
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ragdb
+    username: raguser
+    password: ragpassword
+    driver-class-name: org.postgresql.Driver
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen2.5-coder:1.5b
+      embedding:
+        options:
+          model: nomic-embed-text
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        # Must match the embedding model's actual output size.
+        # nomic-embed-text -> 768 dimensions.
+        dimensions: 768
+        initialize-schema: true

@@ -1,0 +1,12 @@
+package com.app.rag;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ToolingApp {
+
+    public static void main(String[] args) {
+        SpringApplication.run(ToolingApp.class, args);
+    }
+}

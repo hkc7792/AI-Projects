@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: rag-demo
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: qwen2.5-coder:1.5b
+      embedding:
+        options:
+          model: nomic-embed-text   # pull first: ollama pull nomic-embed-text
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework.ai: INFO
+
+# Where the in-memory SimpleVectorStore persists its state to disk between
+# restarts (so you don't have to re-ingest documents every time you restart).
+# This property is only read by our own VectorStoreConfig — not Spring AI itself.
+app:
+  vector-store:
+    persistence-path: ./data/vector-store.json

@@ -1,82 +1,43 @@
-# ==========================================
-# 1. Target & Build Artifacts (Maven / Gradle)
-# ==========================================
+# Ignore IntelliJ IDEA project files
+.idea/
+*.iml
+
+# Maven build outputs (applies to all modules)
 target/
-build/
-.gradle/
-.mvn/
+*/target/
+
+# Logs
+*.log
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Temporary or generated files
+*.class
 *.jar
 *.war
 *.ear
-*.zip
-*.tar.gz
 
-# ==========================================
-# 2. IDE Specific Settings (IntelliJ, VSCode, Eclipse)
-# ==========================================
-# IntelliJ IDEA
-.idea/
-*.iws
-*.iml
-*.ipr
-out/
-!**/src/main/resources/archetype-resources/src/main/java/**
-
-# VS Code
-.vscode/
-
-# Eclipse
-.metadata/
-.classpath
-.project
-.settings/
-*.launch
-
-# ==========================================
-# 3. Operating System Junk
-# ==========================================
-Thumbs.db
-Desktop.ini
-.DS_Store
+# Backup and temp files
 *.swp
 *.bak
+*.tmp
 
-# ==========================================
-# 4. Local Environment / Secrets (NEVER Commit These)
-# ==========================================
+# Node or Python submodules (if any)
+node_modules/
+__pycache__/
+
+# Docker and environment files
 .env
-.env.local
-.env.*.local
-*.properties.local
-*.yml.local
-*.yaml.local
-
-# ==========================================
-# 5. Containers & Cloud-Native (Docker, Minikube, Tilt)
-# ==========================================
-.docker/
-.kube/
-.tilt*
 docker-compose.override.yml
-*crash.log
 
-# ==========================================
-# 6. Log Files & Reports
-# ==========================================
-*.log
-logs/
-**/logs/
-.phpunit.result.cache
+# Ignore vector store or cache data
+data/vector-store.json
 
-# Ignore IntelliJ-specific XML configs
-.idea/*.xml
-.idea\*.xml
-*.iml
+# Ignore generated PDFs or reports
+*.pdf
 
-# Ignore general user/local XML settings
-*.user.xml
-
-*.xml
-.idea/compiler.xml
-.idea/encodings.xml
-.idea/misc.xml
+# Ignore test outputs
+*.out
+*.pid

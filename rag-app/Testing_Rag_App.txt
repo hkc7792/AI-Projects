@@ -85,7 +85,8 @@ Then ask the same laptop question again without re-uploading — it should still
 Note :
 
 Error: 
-threw exception [Request processing failed: org.springframework.ai.retry.TransientAiException: HTTP 500 - {"error":"memory layout cannot be allocated"}] with root cause
+threw exception [Request processing failed: org.springframework.ai.retry.TransientAiException:
+HTTP 500 - {"error":"memory layout cannot be allocated"}] with root cause
 
 solution :
 # Stop ollama serve if running (Ctrl+C in its terminal)

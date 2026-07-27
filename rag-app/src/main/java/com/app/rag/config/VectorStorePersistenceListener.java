@@ -41,6 +41,7 @@ public class VectorStorePersistenceListener {
             parent.mkdirs();
         }
         log.info("Persisting vector store to {}", file.getAbsolutePath());
+        // before VectorStorePersistenceListener bean will destroy - store the file in vector store
         vectorStore.save(file);
     }
 }
